@@ -153,11 +153,11 @@ class Sbp extends Model
     }
 
     /**
-     * Format nomor SBP dari nomor urut dan tahun, mis. "SBP-12/KBC.0102/2025".
+     * Format nomor SBP dari nomor urut dan tahun, mis. "SBP-12/KBC.0102/2025" (kode kantor dari Profil Kantor).
      */
     public static function formatNomorSbp(int $nomorSbpInt, int $tahun): string
     {
-        return "SBP-{$nomorSbpInt}/KBC.0102/{$tahun}";
+        return kantor()->nomor('SBP', $nomorSbpInt, $tahun, 'kantor');
     }
 
     /**
@@ -167,9 +167,9 @@ class Sbp extends Model
     {
         return [
             'nomor_sbp' => self::formatNomorSbp($nomorSbpInt, $tahun),
-            'nomor_ba_riksa' => "BA-{$nomorSbpInt}/RIKSA/KBC.010202/{$tahun}",
-            'nomor_ba_tegah' => "BA-{$nomorSbpInt}/TEGAH/KBC.010202/{$tahun}",
-            'nomor_ba_segel' => "BA-{$nomorSbpInt}/SEGEL/KBC.010202/{$tahun}",
+            'nomor_ba_riksa' => kantor()->nomor('BA', $nomorSbpInt, $tahun, 'seksi', 'RIKSA'),
+            'nomor_ba_tegah' => kantor()->nomor('BA', $nomorSbpInt, $tahun, 'seksi', 'TEGAH'),
+            'nomor_ba_segel' => kantor()->nomor('BA', $nomorSbpInt, $tahun, 'seksi', 'SEGEL'),
         ];
     }
 }

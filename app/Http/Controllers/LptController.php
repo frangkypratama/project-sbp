@@ -108,7 +108,7 @@ class LptController extends Controller
                 $lptData = $validatedData;
 
                 $year = Carbon::parse($validatedData['tanggal_lpt'])->year;
-                $lptData['nomor_lpt'] = 'LPT-' . $validatedData['nomor_lpt_int'] . '/KBC.0102/' . $year;
+                $lptData['nomor_lpt'] = kantor()->nomor('LPT', $validatedData['nomor_lpt_int'], $year, 'kantor');
 
                 unset($lptData['photos']);
                 $lpt = Lpt::create($lptData);
@@ -202,7 +202,7 @@ class LptController extends Controller
                 $lptData = $validatedData;
 
                 $year = Carbon::parse($validatedData['tanggal_lpt'])->year;
-                $lptData['nomor_lpt'] = 'LPT-' . $validatedData['nomor_lpt_int'] . '/KBC.0102/' . $year;
+                $lptData['nomor_lpt'] = kantor()->nomor('LPT', $validatedData['nomor_lpt_int'], $year, 'kantor');
 
                 unset($lptData['photos']);
                 $lpt->update($lptData);

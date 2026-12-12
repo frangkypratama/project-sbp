@@ -25,7 +25,7 @@
                             <label for="modal_nomor_bast" class="form-label">Nomor BAST</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="cil-notes"></i></span>
-                                <input type="text" class="form-control @error('nomor_bast') is-invalid @enderror" id="modal_nomor_bast" placeholder="Contoh: BAST-1/KBC.010202/2025" value="{{ old('nomor_bast', isset($sbp) ? $sbp->bast?->nomor_bast : '') }}" data-required>
+                                <input type="text" class="form-control @error('nomor_bast') is-invalid @enderror" id="modal_nomor_bast" placeholder="Contoh: BAST-1/{{ kantor('kode_nomor_seksi') }}/2025" value="{{ old('nomor_bast', isset($sbp) ? $sbp->bast?->nomor_bast : '') }}" data-required>
                                 @error('nomor_bast')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror

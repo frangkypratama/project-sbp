@@ -139,9 +139,9 @@
                 <td class="header-text">
                     <h1>KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</h1>
                     <h2>DIREKTORAT JENDERAL BEA DAN CUKAI</h2>
-                    <h2>KANTOR WILAYAH DIREKTORAT JENDERAL BEA DAN CUKAI ACEH</h2>
-                    <h2>KANTOR PENGAWASAN DAN PELAYANAN BEA DAN CUKAI TIPE MADYA PABEAN C BANDA ACEH</h2>
-                    <p>Jalan Soekarno Hatta Nomor 3a, Geuceu Menara, Banda Aceh 23241;<br>TELEPON (0651) 43137; FAKSIMILE (0651) 43136; LAMAN www.beacukai.go.id; PUSAT KONTAK LAYANAN 1500225; SUREL bcaceh@customs.go.id</p>
+                    <h2>{{ kantor()->kopKanwil() }}</h2>
+                    <h2>{{ kantor()->kopKantor() }}</h2>
+                    <p>{{ kantor('alamat') }};<br>{{ kantor()->kopKontak() }}</p>
                 </td>
             </tr>
         </tbody>
@@ -278,7 +278,7 @@
             <tr>
                 <td class="sig-left">&nbsp;</td>
                 <td class="sig-right">
-                    Banda Aceh, {{ optional($lp->tanggal_lp)->translatedFormat('d F Y') }}<br>
+                    {{ kantor('kota') }}, {{ optional($lp->tanggal_lp)->translatedFormat('d F Y') }}<br>
                     Pejabat Penerbit LP
                     <div class="name">{{ optional($lp->pejabatPenerbit)->nama ?? '-' }}<br>NIP {{ optional($lp->pejabatPenerbit)->nip_formatted ?? '-' }}</div>
                 </td>

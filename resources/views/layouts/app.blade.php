@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'P2 Banda Aceh')</title>
-    <link rel="icon" href="{{ asset('assets/img/logo-bc-banda-aceh.png') }}">
+    <title>@yield('title', kantor('nama_aplikasi'))</title>
+    <link rel="icon" href="{{ kantor()->logoUrl() }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/css/all.min.css">
 
     <!-- CDN for Select2 -->

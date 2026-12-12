@@ -67,7 +67,7 @@
     <p>Kementerian Keuangan Republik Indonesia</p>
     <p>Direktorat Jenderal Bea dan Cukai</p>
     <p>Kantor Wilayah Direktorat Jenderal Bea dan Cukai Aceh</p>
-    <p class="u">Kantor Pengawasan dan Pelayanan Bea dan Cukai Tipe Madya Pabean C Banda Aceh</p>
+    <p class="u">{{ kantor('nama_kantor') }}</p>
   </div>
 
   <div class="judul">
@@ -147,14 +147,14 @@
   <div class="disposisi" style="text-align: left; white-space: pre-line;">{{ $lpf->catatan_disposisi ?: '' }}</div>
 
   <table class="ttd ind" style="margin-left:3.9%; width:95.2%">
-    <tr><td style="width:31.3%"></td><td style="width:32.8%"></td><td>Banda Aceh, {{ optional($lpf->tanggal_lpf)->translatedFormat('d F Y') ?? '-' }}</td></tr>
+    <tr><td style="width:31.3%"></td><td style="width:32.8%"></td><td>{{ kantor('kota') }}, {{ optional($lpf->tanggal_lpf)->translatedFormat('d F Y') ?? '-' }}</td></tr>
     <tr><td></td><td></td><td>Yang membuat LPF,</td></tr>
     <tr><td>Konseptor LPF</td><td></td><td>Pemeriksa Bea Cukai Ahli Pertama</td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td>{{ optional($lpf->konseptor)->nama ?? '-' }}</td><td></td><td>{{ optional($lpf->pemeriksa)->nama ?? '-' }}</td></tr>
     <tr><td>NIP {{ optional($lpf->konseptor)->nip_formatted ?? '-' }}</td><td></td><td>NIP {{ optional($lpf->pemeriksa)->nip_formatted ?? '-' }}</td></tr>
     <tr><td></td><td>Mengetahui,</td><td></td></tr>
-    <tr><td></td><td>Kepala Seksi Penindakan dan Penyidikan</td><td></td></tr>
+    <tr><td></td><td>{{ kantor('jabatan_kepala_seksi') }}</td><td></td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td></td><td>{{ optional($lpf->pengampu)->nama ?? '-' }}</td><td></td></tr>
     <tr><td></td><td>NIP {{ optional($lpf->pengampu)->nip_formatted ?? '-' }}</td><td></td></tr>
@@ -177,14 +177,14 @@
   </table>
 
   <table class="ttd" style="margin-top:36px">
-    <tr><td style="width:33.8%"></td><td style="width:29.6%"></td><td>Banda Aceh, {{ optional($lpf->tanggal_lpf)->translatedFormat('d F Y') ?? '-' }}</td></tr>
+    <tr><td style="width:33.8%"></td><td style="width:29.6%"></td><td>{{ kantor('kota') }}, {{ optional($lpf->tanggal_lpf)->translatedFormat('d F Y') ?? '-' }}</td></tr>
     <tr><td></td><td></td><td>Yang membuat LPF,</td></tr>
     <tr><td>Konseptor LPF</td><td></td><td>Pemeriksa Bea Cukai Ahli Pertama</td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td>{{ optional($lpf->konseptor)->nama ?? '-' }}</td><td></td><td>{{ optional($lpf->pemeriksa)->nama ?? '-' }}</td></tr>
     <tr><td>NIP {{ optional($lpf->konseptor)->nip_formatted ?? '-' }}</td><td></td><td>NIP {{ optional($lpf->pemeriksa)->nip_formatted ?? '-' }}</td></tr>
     <tr><td></td><td>Mengetahui,</td><td></td></tr>
-    <tr><td></td><td>Kepala Seksi Penindakan dan Penyidikan</td><td></td></tr>
+    <tr><td></td><td>{{ kantor('jabatan_kepala_seksi') }}</td><td></td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td></td><td>{{ optional($lpf->pengampu)->nama ?? '-' }}</td><td></td></tr>
     <tr><td></td><td>NIP {{ optional($lpf->pengampu)->nip_formatted ?? '-' }}</td><td></td></tr>

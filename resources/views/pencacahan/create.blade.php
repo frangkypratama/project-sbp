@@ -46,7 +46,7 @@
                                     <label for="no_surat_tugas_pencacahan" class="form-label">Nomor Surat Tugas Pencacahan</label>
                                     <div class="input-group">
                                         <span class="input-group-text"><i class="cil-description"></i></span>
-                                        <input type="text" class="form-control @error('no_surat_tugas_pencacahan') is-invalid @enderror" id="no_surat_tugas_pencacahan" name="no_surat_tugas_pencacahan" placeholder="Contoh: ST-123/KBC.010202/2024" value="{{ old('no_surat_tugas_pencacahan') }}">
+                                        <input type="text" class="form-control @error('no_surat_tugas_pencacahan') is-invalid @enderror" id="no_surat_tugas_pencacahan" name="no_surat_tugas_pencacahan" placeholder="Contoh: ST-123/{{ kantor('kode_nomor_seksi') }}/2024" value="{{ old('no_surat_tugas_pencacahan') }}">
                                         @error('no_surat_tugas_pencacahan')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
@@ -83,7 +83,7 @@
                                         <span class="input-group-text"><i class="cil-location-pin"></i></span>
                                         <input type="text" class="form-control @error('lokasi_cacah') is-invalid @enderror" id="lokasi_cacah" name="lokasi_cacah" list="lokasiCacahOptions" value="{{ old('lokasi_cacah') }}">
                                         <datalist id="lokasiCacahOptions">
-                                            <option value="KPPBC TMP C Banda Aceh">
+                                            <option value="{{ kantor('nama_kantor_singkat') }}">
                                         </datalist>
                                         @error('lokasi_cacah')
                                             <div class="invalid-feedback">{{ $message }}</div>
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const tgl = document.getElementById('tanggal_ba_cacah').value;
         if (nomor && tgl) {
             const year = new Date(tgl).getFullYear();
-            document.getElementById('no_ba_cacah').value = `BA-${nomor}/KBC.010202/Cacah/${year}`;
+            document.getElementById('no_ba_cacah').value = `BA-${nomor}/{{ kantor('kode_nomor_seksi') }}/Cacah/${year}`;
         }
     });
 

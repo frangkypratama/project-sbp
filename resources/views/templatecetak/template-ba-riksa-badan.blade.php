@@ -87,9 +87,9 @@
                 <td class="header-text">
                     <h1>KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</h1>
                     <h2>DIREKTORAT JENDERAL BEA DAN CUKAI</h2>
-                    <h2>KANTOR WILAYAH DIREKTORAT JENDERAL BEA DAN CUKAI ACEH</h2>
-                    <h2>KANTOR PENGAWASAN DAN PELAYANAN BEA DAN CUKAI TIPE MADYA PABEAN C BANDA ACEH</h2>
-                    <p>Jalan Soekarno Hatta Nomor 3a, Geuceu Menara, Banda Aceh 23241;<br>TELEPON (0651) 43137; FAKSIMILE (0651) 43136; LAMAN www.beacukai.go.id; PUSAT KONTAK LAYANAN 1500225; SUREL bcaceh@customs.go.id</p>
+                    <h2>{{ kantor()->kopKanwil() }}</h2>
+                    <h2>{{ kantor()->kopKantor() }}</h2>
+                    <p>{{ kantor('alamat') }};<br>{{ kantor()->kopKontak() }}</p>
                 </td>
             </tr>
         </tbody>
@@ -103,7 +103,7 @@
 
     <!-- INTRO -->
     <p class="full-width">
-        Pada hari ini {{ optional($pemeriksaanBadan->tgl_ba_riksa)->translatedFormat('l') ?? '-' }} tanggal {{ $pemeriksaanBadan->tanggal_ba_riksa_terbilang }}, berdasarkan Surat Perintah Kepala KPPBC Tipe Madya Pabean C Banda Aceh Nomor {{ $pemeriksaanBadan->no_surat_perintah ?? '-' }} tanggal {{ optional($pemeriksaanBadan->tgl_surat_perintah)->translatedFormat('d F Y') ?? '-' }}. Kami yang bertanda tangan di bawah ini telah melakukan pemeriksaan terhadap:
+        Pada hari ini {{ optional($pemeriksaanBadan->tgl_ba_riksa)->translatedFormat('l') ?? '-' }} tanggal {{ $pemeriksaanBadan->tanggal_ba_riksa_terbilang }}, berdasarkan Surat Perintah Kepala {{ kantor('nama_kantor_sedang') }} Nomor {{ $pemeriksaanBadan->no_surat_perintah ?? '-' }} tanggal {{ optional($pemeriksaanBadan->tgl_surat_perintah)->translatedFormat('d F Y') ?? '-' }}. Kami yang bertanda tangan di bawah ini telah melakukan pemeriksaan terhadap:
     </p>
 
     <!-- CONTENT -->
@@ -216,7 +216,7 @@
                 <tr>
                     <td class="num"><br></td>
                     <td class="sig-left"><br></td>
-                    <td class="sig-right">Banda Aceh, {{ optional($pemeriksaanBadan->tgl_ba_riksa)->translatedFormat('d F Y') ?? '-' }}</td>
+                    <td class="sig-right">{{ kantor('kota') }}, {{ optional($pemeriksaanBadan->tgl_ba_riksa)->translatedFormat('d F Y') ?? '-' }}</td>
                 </tr>
                 <tr>
                     <td class="num"><br></td>

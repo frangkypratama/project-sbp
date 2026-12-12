@@ -117,7 +117,7 @@ class Lpf extends Model
      */
     public static function formatNomorLpf(int $nomorSbpInt, int $tahun): string
     {
-        return "LPF-{$nomorSbpInt}/KBC.010202/{$tahun}";
+        return kantor()->nomor('LPF', $nomorSbpInt, $tahun);
     }
 
     /**
@@ -133,7 +133,7 @@ class Lpf extends Model
      */
     public static function defaultDomainPerkara(): string
     {
-        return 'KPPBC Tipe Madya Pabean C Banda Aceh sesuai dengan tempat ditemukannya barang hasil penindakan.';
+        return kantor('nama_kantor_sedang').' sesuai dengan tempat ditemukannya barang hasil penindakan.';
     }
 
     /**

@@ -67,7 +67,7 @@
     <p>Kementerian Keuangan Republik Indonesia</p>
     <p>Direktorat Jenderal Bea dan Cukai</p>
     <p>Kantor Wilayah Direktorat Jenderal Bea dan Cukai Aceh</p>
-    <p class="u">Kantor Pengawasan dan Pelayanan Bea dan Cukai Tipe Madya Pabean C Banda Aceh</p>
+    <p class="u">{{ kantor('nama_kantor') }}</p>
   </div>
 
   <div class="judul">
@@ -125,14 +125,14 @@
   </table>
 
   <table class="ttd">
-    <tr><td class="k1"></td><td class="k2"></td><td class="k3">Banda Aceh, {{ optional($lpp->tanggal_lpp)->translatedFormat('d F Y') ?? '-' }}</td></tr>
+    <tr><td class="k1"></td><td class="k2"></td><td class="k3">{{ kantor('kota') }}, {{ optional($lpp->tanggal_lpp)->translatedFormat('d F Y') ?? '-' }}</td></tr>
     <tr><td class="k1"></td><td class="k2"></td><td class="k3">Yang membuat LPP,</td></tr>
     <tr><td class="k1">Konseptor LPP</td><td class="k2"></td><td class="k3">Pemeriksa Bea Cukai Ahli Pertama</td></tr>
     <tr class="space"><td></td><td></td><td></td></tr>
     <tr><td class="k1">{{ optional($lpp->konseptor)->nama ?? '-' }}</td><td class="k2"></td><td class="k3">{{ optional($lpp->pemeriksa)->nama ?? '-' }}</td></tr>
     <tr><td class="k1">NIP {{ optional($lpp->konseptor)->nip_formatted ?? '-' }}</td><td class="k2"></td><td class="k3">NIP {{ optional($lpp->pemeriksa)->nip_formatted ?? '-' }}</td></tr>
     <tr><td class="k1"></td><td class="k2">Mengetahui,</td><td class="k3"></td></tr>
-    <tr><td class="k1"></td><td class="k2">Kepala Seksi Penindakan dan Penyidikan</td><td class="k3"></td></tr>
+    <tr><td class="k1"></td><td class="k2">{{ kantor('jabatan_kepala_seksi') }}</td><td class="k3"></td></tr>
     <tr class="space"><td></td><td></td><td></td></tr>
     <tr><td class="k1"></td><td class="k2">{{ optional($lpp->pengampu)->nama ?? '-' }}</td><td class="k3"></td></tr>
     <tr><td class="k1"></td><td class="k2">NIP {{ optional($lpp->pengampu)->nip_formatted ?? '-' }}</td><td class="k3"></td></tr>

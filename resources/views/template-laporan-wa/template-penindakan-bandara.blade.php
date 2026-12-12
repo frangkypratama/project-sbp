@@ -18,10 +18,10 @@
     } elseif ($isDiserahterimakan) {
         $disposisiBarang = 'diserahterimakan kepada ' . $instansiTerkait . ' untuk ditindaklanjuti';
     } else {
-        $disposisiBarang = 'dibawa ke KPPBC TMP C Banda Aceh untuk ditindaklanjuti';
+        $disposisiBarang = 'dibawa ke '.kantor('nama_kantor_singkat').' untuk ditindaklanjuti';
     }
 @endphp
-*Izin Komandan Laporan Giat Penindakan Bandara SIM*
+*Izin Komandan Laporan Giat Penindakan {{ kantor('lokasi_tugas_singkat') }}*
 
 Telah dilakukan penindakan, pemeriksaan, penegahan dan penyegelan terhadap barang bawaan penumpang detail sbb
 

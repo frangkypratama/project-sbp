@@ -9,9 +9,9 @@
                     <label for="lokasi_penindakan" class="form-label">Lokasi Penindakan</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="cil-location-pin"></i></span>
-                        <input id="lokasi_penindakan" type="text" class="form-control @error('lokasi_penindakan') is-invalid @enderror" list="lokasiPenindakanOptions" name="lokasi_penindakan" value="{{ old('lokasi_penindakan') }}" placeholder="Contoh: Bandara Internasional Sultan Iskandar Muda/Toko Jaya" required>
+                        <input id="lokasi_penindakan" type="text" class="form-control @error('lokasi_penindakan') is-invalid @enderror" list="lokasiPenindakanOptions" name="lokasi_penindakan" value="{{ old('lokasi_penindakan') }}" placeholder="Contoh: {{ kantor('lokasi_tugas') }}/Toko Jaya" required>
                         <datalist id="lokasiPenindakanOptions">
-                            <option value="Bandara Internasional Sultan Iskandar Muda">
+                            <option value="{{ kantor('lokasi_tugas') }}">
                         </datalist>
                         @error('lokasi_penindakan')
                             <div class="invalid-feedback">{{ $message }}</div>

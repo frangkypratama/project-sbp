@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - P2 Banda Aceh</title>
-    <link rel="icon" href="{{ asset('assets/img/logo-bc-banda-aceh.png') }}">
+    <title>Login - {{ kantor('nama_aplikasi') }}</title>
+    <link rel="icon" href="{{ kantor()->logoUrl() }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/css/all.min.css">
 
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
@@ -16,8 +16,8 @@
                 <div class="col-md-6 col-lg-5">
 
                     <div class="text-center mb-4">
-                        <img src="{{ asset('assets/img/logo-bc-banda-aceh.png') }}" alt="Logo" height="56">
-                        <span class="fs-3 fw-semibold align-middle ms-2">P2 Banda Aceh</span>
+                        <img src="{{ kantor()->logoUrl() }}" alt="Logo" height="56">
+                        <span class="fs-3 fw-semibold align-middle ms-2">{{ kantor('nama_aplikasi') }}</span>
                     </div>
 
                     <div class="card shadow-sm">

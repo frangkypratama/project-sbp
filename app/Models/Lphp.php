@@ -107,7 +107,7 @@ class Lphp extends Model
      */
     public static function formatNomorLphp(int $nomorSbpInt, int $tahun): string
     {
-        return "LPHP-{$nomorSbpInt}/KBC.010202/{$tahun}";
+        return kantor()->nomor('LPHP', $nomorSbpInt, $tahun);
     }
 
     /**

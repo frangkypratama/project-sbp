@@ -150,7 +150,7 @@
                                             @enderror
                                         </div>
                                         <div class="col-md-4">
-                                            <label for="pengampu_id" class="form-label">Mengetahui, Kepala Seksi Penindakan dan Penyidikan</label>
+                                            <label for="pengampu_id" class="form-label">Mengetahui, {{ kantor('jabatan_kepala_seksi') }}</label>
                                             <select class="form-select @error('pengampu_id') is-invalid @enderror" id="pengampu_id" name="pengampu_id" required>
                                                 <option value="" disabled selected>Pilih Petugas...</option>
                                                 @foreach($petugasData as $petugas)

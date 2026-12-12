@@ -103,11 +103,10 @@
                 <td class="header-text">
                     <h1>KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</h1>
                     <h2>DIREKTORAT JENDERAL BEA DAN CUKAI</h2>
-                    <h2>KANTOR WILAYAH DIREKTORAT JENDERAL BEA DAN CUKAI ACEH</h2>
-                    <h2>KANTOR PENGAWASAN DAN PELAYANAN BEA DAN CUKAI TIPE MADYA PABEAN C BANDA ACEH</h2>
-                    <p>Jalan Soekarno Hatta Nomor 3a, Geuceu Menara, Banda Aceh 23241;<br>
-                    TELEPON (0651) 43137; FAKSIMILE (0651) 43136; LAMAN www.beacukai.go.id;
-                    PUSAT KONTAK LAYANAN 1500225; SUREL bc.bandaaceh@customs.go.id</p>
+                    <h2>{{ kantor()->kopKanwil() }}</h2>
+                    <h2>{{ kantor()->kopKantor() }}</h2>
+                    <p>{{ kantor('alamat') }};<br>
+                    {{ kantor()->kopKontak() }}</p>
                 </td>
             </tr>
         </tbody>
@@ -233,7 +232,7 @@
                                     Barang Hasil Penindakan (BHP) selanjutnya diserahterimakan kepada
                                     {{ $instansiTerkait }} untuk ditindaklanjuti.
                                 @else
-                                    Barang Hasil Penindakan (BHP) selanjutnya dibawa ke KPPBC TMP C Banda Aceh
+                                    Barang Hasil Penindakan (BHP) selanjutnya dibawa ke {{ kantor('nama_kantor_singkat') }}
                                     untuk proses lebih lanjut.
                                 @endif
                             </li>
@@ -257,7 +256,7 @@
                         ? 'Dilakukan penindakan terhadap barang tersebut dan telah dimusnahkan secara langsung di lokasi penindakan'
                         : ($isDiserahterimakan
                             ? 'Dilakukan penindakan terhadap barang tersebut dan diserahterimakan kepada ' . $instansiTerkait . ' untuk ditindaklanjuti'
-                            : 'Dilakukan penindakan terhadap barang tersebut dan dibawa ke KPPBC TMP C Banda Aceh untuk ditindaklanjuti')) }}
+                            : 'Dilakukan penindakan terhadap barang tersebut dan dibawa ke '.kantor('nama_kantor_singkat').' untuk ditindaklanjuti')) }}
                 </td>
             </tr>
 
@@ -278,7 +277,7 @@
                     @elseif($isDiserahterimakan)
                         diserahterimakan kepada {{ $instansiTerkait }} untuk ditindaklanjuti.
                     @else
-                        dibawa ke KPPBC TMP C Banda Aceh untuk ditindaklanjuti.
+                        dibawa ke {{ kantor('nama_kantor_singkat') }} untuk ditindaklanjuti.
                     @endif
                 </td>
             </tr>
@@ -302,7 +301,7 @@
                 <tr>
                     <td class="sig-left">&nbsp;</td>
                     <td class="sig-right">
-                        {{ $lpt->sbp->kota_penindakan ?? 'Banda Aceh' }},
+                        {{ $lpt->sbp->kota_penindakan ?? kantor('kota') }},
                         {{ optional($lpt->tanggal_lpt)->translatedFormat('d F Y') ?? '-' }}
                     </td>
                 </tr>

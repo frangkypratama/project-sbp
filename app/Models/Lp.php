@@ -78,7 +78,7 @@ class Lp extends Model
      */
     public static function formatNomorLp(int $nomorSbpInt, int $tahun): string
     {
-        return "LP-{$nomorSbpInt}/KBC.010202/{$tahun}";
+        return kantor()->nomor('LP', $nomorSbpInt, $tahun);
     }
 
     /**

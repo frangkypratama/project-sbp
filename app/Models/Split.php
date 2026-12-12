@@ -93,7 +93,7 @@ class Split extends Model
      */
     public static function formatNomorSplit(int $nomorSbpInt, int $tahun): string
     {
-        return "SPLIT-{$nomorSbpInt}/KBC.010202/{$tahun}";
+        return kantor()->nomor('SPLIT', $nomorSbpInt, $tahun);
     }
 
     /**

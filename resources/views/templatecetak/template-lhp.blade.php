@@ -62,10 +62,9 @@
     <img src="{{ public_path('assets/img/logo-kemenkeu.png') }}" alt="Logo Kementerian Keuangan">
     <p class="k1">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</p>
     <p>DIREKTORAT JENDERAL BEA DAN CUKAI</p>
-    <p>KANTOR WILAYAH DIREKTORAT JENDERAL BEA DAN CUKAI ACEH</p>
-    <p>KANTOR PENGAWASAN DAN PELAYANAN BEA DAN CUKAI</p>
-    <p>TIPE MADYA PABEAN C BANDA ACEH</p>
-    <p class="alamat">Jalan Soekarno Hatta Nomor 3a, Geuceu Menara, Banda Aceh 23241; TELEPON (0651) 43137; FAKSIMILE (0651) 43136; LAMAN www.beacukai.go.id; PUSAT KONTAK LAYANAN 1500225; SUREL bcaceh@customs.go.id</p>
+    <p>{{ kantor()->kopKanwil() }}</p>
+    <p>{{ kantor()->kopKantor() }}</p>
+    <p class="alamat">{{ kantor('alamat') }}; {{ kantor()->kopKontak() }}</p>
   </div>
 
   <div class="judul">
@@ -175,14 +174,14 @@
   <p class="demikian">Demikian lembar hasil penelitian ini dibuat dengan kekuatan sumpah jabatan</p>
 
   <table class="ttd">
-    <tr><td style="width:31.8%"></td><td style="width:33.3%"></td><td>Banda Aceh, {{ optional($lhp->tanggal_lhp)->translatedFormat('d F Y') ?? '-' }}</td></tr>
+    <tr><td style="width:31.8%"></td><td style="width:33.3%"></td><td>{{ kantor('kota') }}, {{ optional($lhp->tanggal_lhp)->translatedFormat('d F Y') ?? '-' }}</td></tr>
     <tr><td></td><td></td><td>Yang membuat LHP,</td></tr>
     <tr><td>Konseptor LHP</td><td></td><td>Pemeriksa Bea Cukai Ahli Pertama</td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td>{{ optional($lhp->konseptor)->nama ?? '-' }}</td><td></td><td>{{ optional($lhp->pemeriksa)->nama ?? '-' }}</td></tr>
     <tr><td>NIP {{ optional($lhp->konseptor)->nip_formatted ?? '-' }}</td><td></td><td>NIP {{ optional($lhp->pemeriksa)->nip_formatted ?? '-' }}</td></tr>
     <tr><td></td><td>Mengetahui,</td><td></td></tr>
-    <tr><td></td><td>Kepala Seksi Penindakan dan Penyidikan</td><td></td></tr>
+    <tr><td></td><td>{{ kantor('jabatan_kepala_seksi') }}</td><td></td></tr>
     <tr class="spasi"><td></td><td></td><td></td></tr>
     <tr><td></td><td>{{ optional($lhp->pengampu)->nama ?? '-' }}</td><td></td></tr>
     <tr><td></td><td>NIP {{ optional($lhp->pengampu)->nip_formatted ?? '-' }}</td><td></td></tr>

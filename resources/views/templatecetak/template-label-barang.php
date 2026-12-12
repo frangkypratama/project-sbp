@@ -131,9 +131,9 @@ $tanggal = optional($sbp)->tanggal_sbp;
                     <tr>
                         <td class="logo"><img src="<?php echo public_path('assets/img/logo-kemenkeu.png'); ?>" width="36" height="34"></td>
                         <td class="header-text">
-                            <h1>KPPBC TMP C Banda Aceh</h1>
+                            <h1><?php echo e(kantor('nama_kantor_singkat')); ?></h1>
                         </td>
-                        <td class="logo logo-right"><img src="<?php echo public_path('assets/img/logo-bc-banda-aceh.png'); ?>" width="36" height="36"></td>
+                        <td class="logo logo-right"><img src="<?php echo kantor()->logoFilePath(); ?>" width="36" height="36"></td>
                     </tr>
                 </tbody>
             </table>

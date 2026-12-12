@@ -64,7 +64,7 @@
     <p>Kementerian Keuangan Republik Indonesia</p>
     <p>Direktorat Jenderal Bea dan Cukai</p>
     <p>Kantor Wilayah Direktorat Jenderal Bea dan Cukai Aceh</p>
-    <p class="u">Kantor Pengawasan dan Pelayanan Bea dan Cukai Tipe Madya Pabean C Banda Aceh</p>
+    <p class="u">{{ kantor('nama_kantor') }}</p>
   </div>
 
   <div class="judul">
@@ -137,9 +137,9 @@ Melakukan tugas penelitian berupa mencari, mengumpulkan bahan keterangan, dan me
   <p class="demikian">Demikian surat perintah ini dibuat untuk dilaksanakan dengan penuh tanggung jawab.</p>
 
   <div class="ttd">
-    <p>Dikeluarkan di : Banda Aceh</p>
+    <p>Dikeluarkan di : {{ kantor('kota') }}</p>
     <p class="u">Pada tanggal : {{ optional($split->tanggal_split)->translatedFormat('d F Y') ?? '-' }}</p>
-    <p>Kepala Seksi Penindakan dan Penyidikan Kantor Pengawasan dan Pelayanan Bea dan Cukai Tipe Madya Pabean C Banda Aceh</p>
+    <p>{{ kantor('jabatan_kepala_seksi') }} {{ kantor('nama_kantor') }}</p>
     <div class="spasi"></div>
     <p>{{ optional($split->penerbit)->nama ?? '-' }}</p>
     <p>NIP {{ optional($split->penerbit)->nip_formatted ?? '-' }}</p>

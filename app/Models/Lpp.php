@@ -95,6 +95,6 @@ class Lpp extends Model
      */
     public static function formatNomorLpp(int $nomorSbpInt, int $tahun): string
     {
-        return "LPP-{$nomorSbpInt}/KBC.010202/{$tahun}";
+        return kantor()->nomor('LPP', $nomorSbpInt, $tahun);
     }
 }

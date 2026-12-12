@@ -134,7 +134,7 @@
                                 <div class="card-body">
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <label for="penerbit_id" class="form-label">Kepala Seksi Penindakan dan Penyidikan</label>
+                                            <label for="penerbit_id" class="form-label">{{ kantor('jabatan_kepala_seksi') }}</label>
                                             <select class="form-select @error('penerbit_id') is-invalid @enderror" id="penerbit_id" name="penerbit_id" required>
                                                 @foreach($petugasData as $petugas)
                                                     <option value="{{ $petugas->id }}" {{ old('penerbit_id', $split->penerbit_id) == $petugas->id ? 'selected' : '' }}>{{ $petugas->nama }}</option>

@@ -2,7 +2,7 @@
 <aside class="sidebar sidebar-dark sidebar-fixed" id="sidebar" role="complementary" aria-label="Main Sidebar">
     <div class="sidebar-brand d-flex align-items-center justify-content-center py-3 border-bottom">
         <h1 class="sidebar-brand-full fs-5 m-0 text-center">
-            P2 Banda Aceh
+            {{ kantor('nama_aplikasi') }}
         </h1>
         <span class="sidebar-brand-narrow fw-bold">CL</span>
     </div>

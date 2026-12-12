@@ -194,9 +194,9 @@
                 <td class="header-text">
                     <h1>KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</h1>
                     <h2>DIREKTORAT JENDERAL BEA DAN CUKAI</h2>
-                    <h2>KANTOR WILAYAH DIREKTORAT JENDERAL BEA DAN CUKAI ACEH</h2>
-                    <h2>KANTOR PENGAWASAN DAN PELAYANAN BEA DAN CUKAI TIPE MADYA PABEAN C BANDA ACEH</h2>
-                    <p>Jalan Soekarno Hatta Nomor 3a, Geuceu Menara, Banda Aceh 23241;<br>TELEPON (0651) 43137; FAKSIMILE (0651) 43136; LAMAN www.beacukai.go.id; PUSAT KONTAK LAYANAN 1500225; SUREL bcaceh@customs.go.id</p>
+                    <h2>{{ kantor()->kopKanwil() }}</h2>
+                    <h2>{{ kantor()->kopKantor() }}</h2>
+                    <p>{{ kantor('alamat') }};<br>{{ kantor()->kopKontak() }}</p>
                 </td>
             </tr>
         </tbody>
@@ -212,7 +212,7 @@
             {{-- INTRO TEXT --}}
             <tr>
                 <td colspan="4" class="full-width">
-                    Pada hari ini {{ optional($pencacahan->tanggal_ba_cacah)->translatedFormat('l') ?? '-' }} tanggal {{ optional($pencacahan->tanggal_ba_cacah)->translatedFormat('d F Y') ?? '-' }} bertempat di {{ $pencacahan->lokasi_cacah ?? 'KPPBC TMP C Banda Aceh' }}, berdasarkan Surat Tugas Kepala Seksi Penindakan dan Penyidikan nomor {{ $pencacahan->no_surat_tugas_pencacahan ?? '-' }} tanggal {{ optional($pencacahan->tanggal_surat_tugas_pencacahan)->translatedFormat('d F Y') ?? '-' }}, Saya :
+                    Pada hari ini {{ optional($pencacahan->tanggal_ba_cacah)->translatedFormat('l') ?? '-' }} tanggal {{ optional($pencacahan->tanggal_ba_cacah)->translatedFormat('d F Y') ?? '-' }} bertempat di {{ $pencacahan->lokasi_cacah ?? '{{ kantor('nama_kantor_singkat') }}' }}, berdasarkan Surat Tugas {{ kantor('jabatan_kepala_seksi') }} nomor {{ $pencacahan->no_surat_tugas_pencacahan ?? '-' }} tanggal {{ optional($pencacahan->tanggal_surat_tugas_pencacahan)->translatedFormat('d F Y') ?? '-' }}, Saya :
                 </td>
             </tr>
 
@@ -287,7 +287,7 @@
             <tr><td colspan="4"><br></td></tr>
             <tr>
                 <td colspan="4" class="full-width">
-                    Atas Barang Hasil Penindakan tersebut di atas kemudian dilakukan penyimpanan di {{ $pencacahan->tempat_penyimpanan ?? 'gudang penyimpanan pada KPPBC TMP C Banda Aceh' }}.
+                    Atas Barang Hasil Penindakan tersebut di atas kemudian dilakukan penyimpanan di {{ $pencacahan->tempat_penyimpanan ?? 'gudang penyimpanan pada '.kantor('nama_kantor_singkat') }}.
                 </td>
             </tr>
 

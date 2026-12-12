@@ -13,6 +13,12 @@ class PangkatGolonganSeeder extends Seeder
      */
     public function run(): void
     {
+        // Hanya mengisi tabel kosong: aman dijalankan ulang (mis. lewat p2:install)
+        // tanpa menimpa data yang sudah diubah pengguna.
+        if (DB::table('pangkat_golongan')->exists()) {
+            return;
+        }
+
         DB::table('pangkat_golongan')->insert([
             ['pangkat' => 'Juru Muda', 'golongan' => 'I/a'],
             ['pangkat' => 'Juru Muda Tingkat I', 'golongan' => 'I/b'],

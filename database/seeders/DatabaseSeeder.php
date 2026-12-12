@@ -20,7 +20,11 @@ class DatabaseSeeder extends Seeder
             RefSatuanSeeder::class,
             RefJenisBarangSeeder::class,
             PopulateJenisBarangSatuanDefaultSeeder::class,
-            // other seeders
+            // Sebelumnya tidak terpanggil, sehingga instalasi baru tidak punya
+            // daftar pangkat, referensi pelanggaran, dan tarif cukai.
+            PangkatGolonganSeeder::class,
+            RefPelanggaranSeeder::class,
+            RefTarifCukaiSeeder::class,
         ]);
     }
 }

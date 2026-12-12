@@ -144,4 +144,18 @@ class ProfilKantorTest extends TestCase
             ->assertSee('Penindakan Pelabuhan Contoh', false)
             ->assertSee('dibawa ke KPPBC TMP B Contoh', false);
     }
+
+    public function test_laporan_wa_tidak_mengubah_tanda_kutip_menjadi_entitas_html(): void
+    {
+        $this->loginSebagaiAdmin();
+        $sbp = $this->buatSbp(4);
+        $sbp->update(['uraian_barang' => 'Rokok merek "XYZ" & <liquid>']);
+        $lpt = Lpt::create(['nomor_lpt' => 'LPT-4/KBC.0102/2026', 'nomor_lpt_int' => 4, 'tanggal_lpt' => '2026-01-10', 'jenis_lpt' => 'bandara', 'sbp_id' => $sbp->id]);
+
+        $response = $this->get(route('lpt.laporan-wa', $lpt->id));
+
+        $response->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->assertStringContainsString('Barang : Rokok merek "XYZ" & <liquid>', $response->getContent());
+        $this->assertStringNotContainsString('&quot;', $response->getContent());
+    }
 }

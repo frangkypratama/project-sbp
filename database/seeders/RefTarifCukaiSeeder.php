@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\RefTarifCukai;
+use Illuminate\Support\Facades\DB;
 
 class RefTarifCukaiSeeder extends Seeder
 {
@@ -13,6 +14,12 @@ class RefTarifCukaiSeeder extends Seeder
      */
     public function run(): void
     {
+        // Hanya mengisi tabel kosong: aman dijalankan ulang (mis. lewat p2:install)
+        // tanpa menimpa data yang sudah diubah pengguna.
+        if (DB::table('ref_tarif_cukai')->exists()) {
+            return;
+        }
+
         RefTarifCukai::insert([
             // 1. SKM
             [

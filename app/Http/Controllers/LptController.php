@@ -159,7 +159,14 @@ class LptController extends Controller
 
         $text = trim(view('template-laporan-wa.template-penindakan-bandara', compact('sbp'))->render());
 
-        return response($text)->header('Content-Type', 'text/plain; charset=UTF-8');
+        // Template memakai {{ }} (escape HTML), padahal keluarannya teks polos untuk
+        // WhatsApp: kembalikan entitas seperti &quot; menjadi karakter aslinya.
+        // Aman karena dikirim sebagai text/plain + nosniff (tidak dirender sebagai HTML).
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return response($text)
+            ->header('Content-Type', 'text/plain; charset=UTF-8')
+            ->header('X-Content-Type-Options', 'nosniff');
     }
 
     public function edit(Request $request, Lpt $lpt)

@@ -17,7 +17,11 @@ class RefPelanggaranSeeder extends Seeder
         $now = Carbon::now();
 
         // Kosongkan tabel sebelum mengisi data baru
-        DB::table('ref_pelanggaran')->truncate();
+        // Hanya mengisi tabel kosong: aman dijalankan ulang (mis. lewat p2:install)
+        // tanpa menimpa data yang sudah diubah pengguna.
+        if (DB::table('ref_pelanggaran')->exists()) {
+            return;
+        }
 
         DB::table('ref_pelanggaran')->insert([
             [

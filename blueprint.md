@@ -1,14 +1,15 @@
-# Blueprint Aplikasi — Sistem Informasi P2 Bandara Aceh
+# Blueprint Aplikasi — Sistem Informasi P2 (SBP)
 
 ## 1. Ringkasan Proyek
 
-Aplikasi berbasis **Laravel 12** untuk mendukung administrasi dan dokumentasi kegiatan **Pengawasan dan Penindakan (P2)** Kantor Bea Cukai (KBC 0102 — Banda Aceh). Aplikasi ini menangani seluruh siklus dokumen sejak penindakan barang terjadi hingga barang tersebut selesai diproses secara hukum: pemeriksaan badan, pembuatan Surat Bukti Penindakan (SBP) beserta berkas turunannya, pelaporan pelaksanaan tugas, serah terima barang, pencacahan/inventarisasi rinci barang bukti, **rangkaian penelitian penyidikan (LPHP → LP → LPP → LPF → SPLIT → LHP)**, sampai pencetakan berbagai Berita Acara (BA) dalam format PDF siap tanda tangan.
+Aplikasi berbasis **Laravel 12** untuk mendukung administrasi dan dokumentasi kegiatan **Pengawasan dan Penindakan (P2)** Kantor Bea Cukai. Awalnya dibuat untuk KPPBC TMP C Banda Aceh (KBC.0102); sejak Profil Kantor (§11.10) identitas kantor tidak lagi tertulis di kode sehingga dapat dipakai kantor lain. Aplikasi ini menangani seluruh siklus dokumen sejak penindakan barang terjadi hingga barang tersebut selesai diproses secara hukum: pemeriksaan badan, pembuatan Surat Bukti Penindakan (SBP) beserta berkas turunannya, pelaporan pelaksanaan tugas, serah terima barang, pencacahan/inventarisasi rinci barang bukti, **rangkaian penelitian penyidikan (LPHP → LP → LPP → LPF → SPLIT → LHP)**, sampai pencetakan berbagai Berita Acara (BA) dalam format PDF siap tanda tangan.
 
 Karakteristik utama:
 - **Login wajib, berbasis peran (role) & izin (permission) granular.** Hampir seluruh route dibungkus middleware `auth`; login memakai NIP (bukan email) sebagai username. Lihat §3 untuk detail lengkap.
-- **Database:** SQLite (`DB_CONNECTION=sqlite`), cocok untuk deployment single-instance/internal.
+- **Database:** SQLite (`DB_CONNECTION=sqlite`) sebagai bawaan, cocok untuk deployment single-instance/internal. Seluruh test juga lulus di PostgreSQL 16 dan MariaDB.
 - **UI:** Template admin **CoreUI** (Bootstrap-based) dengan Blade templating, jQuery untuk interaksi form dinamis (modal, AJAX, dropdown berantai). Sidebar dirender kondisional sesuai permission user yang login (§2).
-- **Zona waktu aplikasi:** `Asia/Jakarta` (GMT+7) — lihat §11.6.
+- **Zona waktu aplikasi:** `APP_TIMEZONE`, bawaan `Asia/Jakarta` (GMT+7); kantor di zona WITA/WIT mengganti ke `Asia/Makassar`/`Asia/Jayapura` — lihat §11.6.
+- **Aset pihak ketiga lokal:** CoreUI Icons, Select2, jQuery, Chart.js, Litepicker, pdf.js dan daftar negara disimpan di `public/vendor/` (tidak memakai CDN), sehingga aplikasi tetap berfungsi tanpa akses internet.
 - **Pencetakan dokumen:** kombinasi **barryvdh/laravel-dompdf** (render Blade → PDF; ukuran kertas efektif ~215mm × 330mm ditentukan CSS `@page` di tiap template, bukan parameter `setPaper()` di controller PHP — lihat catatan penting di §5.5) dan **setasign/fpdi** (menggabungkan beberapa PDF hasil render menjadi satu dokumen — dipakai pada cetak Pencacahan dan pada cetak gabungan Berkas Penyidikan LPP+LPF+SPLIT+LHP, lihat §6.5).
 - **Upload foto:** seluruh foto dikelola oleh **Spatie MediaLibrary** (tabel `media`), disimpan di disk `local` (privat, tidak bisa diakses langsung via URL publik) dan disajikan lewat route khusus yang stream isi file dengan header `Content-Type` sesuai mime aslinya. Penyimpanan manual generasi lama (`LptPhoto`/`PencacahanPhoto`) sudah dihapus.
 - **Kompresi gambar otomatis:** `PhotoUploadService` (pakai `intervention/image`) mengecilkan foto yang lebih besar dari ambang batas (300 KB) secara bertahap (resize + turunkan kualitas JPEG) sebelum disimpan.
@@ -83,7 +84,7 @@ Seluruh aplikasi (kecuali halaman login dan health check `/up`) hanya bisa diaks
 
 **Halaman manajemen** (khusus admin):
 - `RoleController` — CRUD role: buat role baru (slug otomatis dari label), sync permission, role `is_admin` tidak bisa dihapus atau permission-nya diubah lewat form, role yang masih dipakai user tidak bisa dihapus.
-- `UserController` — CRUD user: password default = NIP sendiri saat dibuat, `resetPassword` mengembalikan password ke NIP, tidak bisa menurunkan role akun sendiri atau menghapus akun sendiri.
+- `UserController` — CRUD user: password awal **acak 10 karakter** (`User::aturPasswordAwal()`), ditampilkan sekali ke admin lewat flash `password_awal`; `resetPassword` membuat password acak baru. Kolom `users.must_change_password` + middleware `EnsurePasswordChanged` memaksa user mengganti password (min. 8 karakter, beda dari password lama, bukan NIP) sebelum bisa membuka menu lain. Akun dari Data Petugas (`buat_user`) diperlakukan sama. Controller ini juga tidak bisa menurunkan role akun sendiri atau menghapus akun sendiri.
 
 ### 3.3 Rate Limiter
 
@@ -91,7 +92,7 @@ Implementasi manual di `AuthenticatedSessionController` (§3.1) — **hanya untu
 
 ### 3.4 Setup Awal (Ayam-Telur)
 
-Sejak seeder data pegawai/user asli dihapus dari repo (§13), `php artisan migrate --seed` fresh install **hanya** menghasilkan data referensi + permission + role — **tidak ada satu pun akun user** yang otomatis dibuat. Akun pertama (admin) harus dibuat manual (misal via `php artisan tinker` atau insert langsung ke tabel `users`+`roles`), karena halaman `/data-user` sendiri mensyaratkan login sebagai admin.
+`php artisan p2:install` (`App\Console\Commands\P2Install`) menyiapkan instalasi dalam satu perintah: migrasi → data referensi → Profil Kantor (interaktif, atau dari file JSON `--profil=`, contoh `docs/profil-kantor.contoh.json`) → akun admin pertama (`--admin-nip`, `--admin-nama`, `--admin-password`; tanpa password dibuat acak & wajib diganti). Aman dijalankan ulang: `DatabaseSeeder` (termasuk `RoleSeeder` yang me-*sync* permission role) hanya dijalankan bila tabel `roles` masih kosong; pada instalasi lama hanya seeder referensi yang dijalankan (masing-masing hanya mengisi tabel kosong), dan admin hanya dibuat bila belum ada admin.
 
 ### 3.5 Activity Log (Audit Trail)
 
@@ -373,6 +374,7 @@ Seluruhnya CRUD sederhana berbasis modal (tanpa halaman create/edit terpisah —
 | **Referensi Jenis Barang** | `RefJenisBarang` | Daftar jenis barang beserta **satuan default**-nya (`id_satuan_default` → `RefSatuan`) — mempercepat input Pencacahan. Urutan tampil dikontrol kolom `nomor_urut`. |
 | **Referensi Surat Perintah** | `SuratPerintah` (soft delete) | Nomor & tanggal Surat Perintah (Route::resource, `create/edit/show` dinonaktifkan — hanya index+modal). Dipakai sebagai sumber dropdown di form SBP & Pemeriksaan Badan. |
 | **Referensi Penandatangan** | `RefPenandatangan` | Petugas default per peran untuk LPHP s.d. LHP, satu halaman formulir (bukan modal, tidak memakai `Cacheable`). Lihat §6.6. |
+| **Referensi Kota/Kecamatan** | `RefKota` | Kota/kabupaten wilayah kerja beserta daftar kecamatannya (kolom JSON `kecamatan`, diisi satu per baris di modal). Sumber dropdown lokasi penindakan form SBP (§11.1). Permission `ref-lokasi`. |
 | **Referensi Tarif Cukai** | `RefTarifCukai` (soft delete) | Golongan/jenis, rentang HJE (Harga Jual Eceran) min-max, dan tarif cukai — dipakai pada form barang kena cukai di Pencacahan. |
 
 Semua model referensi di atas (kecuali `Petugas`, `SuratPerintah`, dan `RefPenandatangan`) memakai trait `Cacheable` (§11.7) — perubahan lewat modal add/edit otomatis membersihkan cache-nya.
@@ -382,7 +384,7 @@ Catatan: `BastController` juga masih **stub kosong** — `Bast` tidak punya UI C
 ## 11. Fitur Pendukung / Cross-Cutting
 
 ### 11.1 Lokasi Berjenjang (Kota → Kecamatan)
-`LokasiController::getKecamatan` — endpoint AJAX statis (data kecamatan hardcode di controller, cakupan: Banda Aceh, Aceh Besar, Pidie, Pidie Jaya) untuk dropdown kecamatan yang berubah sesuai kota terpilih di form SBP.
+Daftar kota di form SBP dan endpoint AJAX `LokasiController::getKecamatan` dibaca dari tabel `ref_kota` (Referensi Kota/Kecamatan, §10). Isi awal = daftar lama (Banda Aceh, Aceh Besar, Pidie, Pidie Jaya). Edit SBP tetap menampilkan kota/kecamatan tersimpan yang sudah tidak ada di referensi agar tidak hilang saat disimpan ulang.
 
 ### 11.2 Terbilang (Angka & Tanggal ke Kata)
 `TerbilangHelper` (autoload via `composer.json` `files`) — mengonversi angka ke kata Bahasa Indonesia secara rekursif (mendukung hingga jutaan) dan memformat tanggal lengkap dalam kalimat (mis. "Senin, tanggal Lima belas bulan Januari tahun Dua ribu dua puluh enam"). Dipakai di dokumen cetak SBP dan Pemeriksaan Badan agar sesuai kaidah penulisan berita acara resmi.
@@ -393,17 +395,17 @@ Catatan: `BastController` juga masih **stub kosong** — `Bast` tidak punya UI C
 **Komponen JS upload foto** (`PhotoUploadField`) kini berada di `resources/js/photo-upload.js` (dipindah dari `public/js/`) dan disisipkan **inline** ke halaman lewat partial `partials/photo-upload-script.blade.php` (`file_get_contents(resource_path(...))`), bukan `<script src>` — di hosting yang folder web-nya terpisah dari aplikasi, file di `public/` tidak ikut ter-deploy sehingga 404 dan foto tidak tampil/terunggah. Dipakai form LPT dan Pencacahan.
 
 ### 11.4 Console Commands
-Tidak ada command kustom. Tiga command migrasi satu-kali (foto lama → Spatie MediaLibrary) sudah dihapus beserta tabel `lpt_photos` dan `pencacahan_photos` (migration `drop_legacy_photo_tables`).
+`p2:install` — instalasi/pembaruan per kantor (§3.4). Tiga command migrasi satu-kali (foto lama → Spatie MediaLibrary) sudah dihapus beserta tabel `lpt_photos` dan `pencacahan_photos` (migration `drop_legacy_photo_tables`).
 
 ### 11.5 Database Explorer
 `DatabaseController` (`/database`) — memuat daftar seluruh tabel di database aktif (`Schema::getTables()`) dan menampilkan isi tabel manapun secara paginasi (15 baris/hal) langsung dari sistem, tanpa perlu tool eksternal. Berguna untuk debugging cepat, namun **tidak ada pembatasan tabel yang boleh dilihat** (termasuk tabel sistem seperti `jobs`, `cache`, `sessions`) — akses dibatasi untuk admin saja, lihat catatan keamanan di §13.
 
-### 11.6 Zona Waktu (Asia/Jakarta)
-`config('app.timezone')` diset ke `Asia/Jakarta` (fallback dari env `APP_TIMEZONE`) — sebelumnya `UTC`. Ini memengaruhi seluruh `now()`/`Carbon::now()` di aplikasi, termasuk timestamp yang disimpan di kolom `created_at`/`updated_at` (termasuk `activity_logs`). **Catatan penting:** perubahan ini hanya berlaku untuk data baru — timestamp yang sudah tersimpan sebelum perubahan ini (dalam UTC) tidak ikut terkonversi, sehingga saat ditampilkan akan tampak mundur 7 jam dari waktu sebenarnya.
+### 11.6 Zona Waktu
+`config('app.timezone')` dibaca dari env `APP_TIMEZONE` (bawaan `Asia/Jakarta`; kantor WITA isi `Asia/Makassar`, WIT isi `Asia/Jayapura`) — sebelumnya `UTC`. Ini memengaruhi seluruh `now()`/`Carbon::now()` di aplikasi, termasuk timestamp yang disimpan di kolom `created_at`/`updated_at` (termasuk `activity_logs`). **Catatan penting:** perubahan ini hanya berlaku untuk data baru — timestamp yang sudah tersimpan sebelum perubahan ini (dalam UTC) tidak ikut terkonversi, sehingga saat ditampilkan akan tampak mundur 7 jam dari waktu sebenarnya.
 
 ### 11.7 Cache
 Driver: `database` (tabel `cache`, `CACHE_STORE=database`). Dua mekanisme berbeda:
-- **`app/Traits/Cacheable.php`** — dipakai model referensi (`RefSatuan`, `RefJenisBarang`, `RefTarifCukai`, `RefPelanggaran`, `PangkatGolongan`). Meng-cache seluruh baris tabel (`Cache::rememberForever`, key `ref-cache:<table>`), otomatis dibersihkan lewat event Eloquent `saved`/`deleted`.
+- **`app/Traits/Cacheable.php`** — dipakai model referensi (`RefSatuan`, `RefJenisBarang`, `RefTarifCukai`, `RefPelanggaran`, `PangkatGolongan`, `RefKota`). Meng-cache seluruh baris tabel (`Cache::rememberForever`, key `ref-cache:<table>`), otomatis dibersihkan lewat event Eloquent `saved`/`deleted`.
 - **`Role::cachedSummary($roleId)`** — meng-cache ringkasan `is_admin` + daftar key permission per role (key `role-cache:<id>`), dipakai `User::hasPermission()`/`isAdmin()` agar tidak query berulang tiap request. Dibersihkan otomatis lewat event `saved`/`deleted` pada `Role`. **Perhatian:** `sync()` pada relasi `Role::permissions()` (dipakai `RoleController` dan `RoleSeeder`) **tidak** memicu event Eloquent `saved` — kedua tempat itu memanggil `Role::forgetCache()` secara manual setelah `sync()` untuk menghindari cache basi.
 
 Halaman `system-cache` (`SystemCacheController`, khusus admin) menampilkan driver cache aktif + jumlah baris tercache per model referensi, dengan tombol "Bersihkan Cache" (`Artisan::call('cache:clear')` — membersihkan **seluruh** cache, bukan selektif).
@@ -422,10 +424,14 @@ Seluruh halaman create/edit yang punya input (Pemeriksaan Badan, SBP + modal BAS
 
 ### 11.9 Pengujian & CI
 
-- **Suite** (`phpunit.xml`): `Unit` (`tests/Unit`) untuk logika murni tanpa framework/DB — saat ini `TerbilangHelperTest` (angka→kata, `ucfirst`, tanggal terbilang); `Feature` (`tests/Feature`) untuk alur HTTP per modul (render index/create/edit + store/update happy-path & validasi): Admin Management, LPT, Pemeriksaan Badan, Pencacahan, rangkaian penyidikan (`PenyidikanChainTest`), Profil, Referensi CRUD, Referensi Penandatangan (`RefPenandatanganTest`), SBP (render + race condition nomor), serta `HalamanUtamaTest` (dashboard & redirect tamu). `SbpViewRenderTest` memastikan seluruh view create/edit SBP (termasuk partial saksi) ter-render. Database tes: SQLite `:memory:`.
+- **Suite** (`phpunit.xml`): `Unit` (`tests/Unit`) untuk logika murni tanpa framework/DB — saat ini `TerbilangHelperTest` (angka→kata, `ucfirst`, tanggal terbilang); `Feature` (`tests/Feature`) untuk alur HTTP per modul (render index/create/edit + store/update happy-path & validasi): Admin Management, LPT, Pemeriksaan Badan, Pencacahan, rangkaian penyidikan (`PenyidikanChainTest`), Profil, Referensi CRUD, Referensi Penandatangan (`RefPenandatanganTest`), Referensi Kota/Kecamatan (`RefKotaTest`), Profil Kantor (`ProfilKantorTest`), password awal (`PasswordAwalTest`), perintah `p2:install` (`P2InstallTest`), SBP (render + race condition nomor), serta `HalamanUtamaTest` (dashboard & redirect tamu). `SbpViewRenderTest` memastikan seluruh view create/edit SBP (termasuk partial saksi) ter-render. Database tes: SQLite `:memory:`.
 - **Tes browser (Laravel Dusk)** — `tests/Browser/`, dijalankan `php artisan dusk` dengan konfigurasi terpisah `phpunit.dusk.xml` (bukan bagian `composer test`/CI). `Tests\DuskTestCase` menyalakan ChromeDriver + server PHP bawaan di `127.0.0.1:8100` dengan database file khusus `database/dusk.sqlite` (env diteruskan eksplisit agar tidak pernah menyentuh database development; gagal bila port 8100 sudah terpakai). Helper: `Tests\Concerns\MembuatRantaiPenyidikan` & `MengisiFormBrowser`, page object `tests/Browser/Pages/`. Cakupan per modul: Input SBP (`InputSbpTest` — tanpa BAST/BA Musnah/saksi, banyak saksi, batal modal saksi, validasi field wajib modal, edit menampilkan saksi tersimpan), Pemeriksaan Badan, LPT (input/edit, dengan & tanpa foto, hapus/ganti foto), Pencacahan (input/edit, foto tampil/ganti/hapus, 30 jenis barang berbeda memuat field dan memakai cache, edit 30 barang tersimpan fetch fresh lalu baris baru memakai cache), Checklist Berkas SBP (`ChecklistBerkasSbpTest`, juga ada versi Feature), rangkaian penyidikan LPHP→LHP (`PenyidikanChainTest`, input+edit tiap modul), halaman daftar berkas SBP (`ChecklistBerkasSbpTest` — buka dari menu, Pilih Semua, centang per baris), dan Referensi Penandatangan (`RefPenandatanganTest` — simpan default lalu form LPHP terisi). Folder `screenshots`, `console`, `source` di-gitignore.
 - **Basis tes bersama** — `Tests\TestCase` sudah memakai `RefreshDatabase` dan trait `Tests\Concerns\MenyiapkanDataUji` (`tests/Concerns/`) berisi helper `loginSebagaiAdmin()`, `buatPetugas()`, `buatDuaPetugas()`, `buatSbp($nomorInt, $namaPelaku)`. Feature test baru cukup memanggil helper ini di `setUp()`, tidak perlu menyalin data dasar lagi. Tes unit memakai `PHPUnit\Framework\TestCase` biasa (tanpa boot aplikasi), sehingga locale Carbon tidak ter-set — jangan mengasersi nama bulan di sana.
 - **CI** (`.github/workflows/tests.yml`, PHP 8.3): berjalan pada `push` ke `main` dan semua `pull_request`; run lama pada ref yang sama dibatalkan (`concurrency`), permission `contents: read`. Dua job: **`lint`** (`vendor/bin/pint --test tests` — hanya folder `tests/`, karena `app/`, `routes/`, `config/` belum bersih menurut Pint) dan **`test`** (composer install dengan cache direktori download, `npm ci` + `npm run build` karena view memakai `@vite` dan butuh manifest, lalu `php artisan test --testsuite=Unit` disusul `--testsuite=Feature`). Lokal: `composer test`.
+
+
+### 11.10 Profil Kantor (identitas kantor pemakai)
+Tabel satu baris `profil_kantor` (model `ProfilKantor`, helper global `kantor()`), dikelola admin di **System → Profil Kantor**: nama aplikasi, nama kanwil, nama kantor (lengkap/sedang/singkat), alamat & kontak untuk kop surat, kota tempat tanda tangan, kode nomor kantor (mis. `KBC.0102`, dipakai nomor SBP & LPT) dan kode nomor seksi (mis. `KBC.010202`, dipakai BA, LPHP, LP, LPP, LPF, SPLIT, LHP, BAST, dll.), jabatan kepala seksi, lokasi tugas, dan logo kop (unggahan disimpan privat, disajikan lewat route `profil-kantor.logo`). Semua kop surat PDF, judul halaman, laporan WhatsApp dan nomor dokumen membaca nilai ini (`kantor()->nomor(...)`, `kantor()->kopKanwil()`, dst.). Nilai disimpan di cache selamanya dan dibersihkan otomatis saat disimpan. Nilai awal migration = identitas KPPBC TMP C Banda Aceh, sehingga instalasi lama tidak berubah. Nomor dokumen yang sudah tersimpan tidak ikut berubah bila kode diganti.
 
 ## 12. Skema Database (Migrasi Kunci)
 

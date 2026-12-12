@@ -38,6 +38,9 @@ class P2InstallTest extends TestCase
         ])->assertSuccessful();
 
         $this->assertSame(['admin', 'user'], Role::orderBy('name')->pluck('name')->all());
+        // Role 'user' harus mendapat semua permission (sebelumnya 0 karena RoleSeeder terlewat).
+        $this->assertSame(Permission::count(), Role::firstWhere('name', 'user')->permissions()->count());
+        $this->assertGreaterThan(0, Permission::count());
         $this->assertGreaterThan(0, DB::table('pangkat_golongan')->count());
         $this->assertGreaterThan(0, DB::table('ref_pelanggaran')->count());
         $this->assertGreaterThan(0, DB::table('ref_tarif_cukai')->count());

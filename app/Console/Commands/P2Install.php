@@ -14,6 +14,7 @@ use Database\Seeders\RefPelanggaranSeeder;
 use Database\Seeders\RefSatuanSeeder;
 use Database\Seeders\RefTarifCukaiSeeder;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -97,8 +98,12 @@ class P2Install extends Command
 
     private function isiDataReferensi(): void
     {
-        if (Role::query()->doesntExist()) {
-            // Instalasi baru: role admin & user, permission, dan semua referensi.
+        // Role admin & user sudah dibuat oleh migration, jadi penanda instalasi baru
+        // adalah tabel permission_role yang masih kosong (role admin tidak memakainya,
+        // sehingga kosong = belum ada hak akses yang diatur). Ini juga memperbaiki
+        // instalasi yang role 'user'-nya terlanjur tanpa permission.
+        if (DB::table('permission_role')->doesntExist()) {
+            // Instalasi baru: permission role, dan semua referensi.
             $this->call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);
 
             return;

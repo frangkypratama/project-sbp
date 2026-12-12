@@ -213,6 +213,12 @@
                 </li>
 
                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('profil-kantor.edit') }}">
+                        <i class="nav-icon cil-building"></i> Profil Kantor
+                    </a>
+                </li>
+
+                <li class="nav-item">
                     <a class="nav-link" href="{{ route('database.database') }}">
                         <i class="nav-icon cil-storage"></i> Database
                     </a>

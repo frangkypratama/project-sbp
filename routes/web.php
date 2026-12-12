@@ -30,6 +30,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SystemCacheController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProfilKantorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,9 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 });
+
+// Logo kantor tampil juga di halaman login, jadi tidak perlu login.
+Route::get('/profil-kantor/logo', [ProfilKantorController::class, 'logo'])->name('profil-kantor.logo');
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')
@@ -330,6 +334,9 @@ Route::middleware('admin')->group(function () {
     Route::post('/data-role', [RoleController::class, 'store'])->name('role-management.store');
     Route::put('/data-role/{role}', [RoleController::class, 'update'])->name('role-management.update');
     Route::delete('/data-role/{role}', [RoleController::class, 'destroy'])->name('role-management.destroy');
+
+    Route::get('/profil-kantor', [ProfilKantorController::class, 'edit'])->name('profil-kantor.edit');
+    Route::put('/profil-kantor', [ProfilKantorController::class, 'update'])->name('profil-kantor.update');
 
     Route::get('/system-cache', [SystemCacheController::class, 'index'])->name('system-cache.index');
     Route::post('/system-cache/clear', [SystemCacheController::class, 'clear'])->name('system-cache.clear');

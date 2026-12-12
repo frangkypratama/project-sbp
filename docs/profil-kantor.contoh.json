@@ -1,0 +1,19 @@
+{
+    "nama_aplikasi": "P2 Kantor Contoh",
+    "nama_kanwil": "Kantor Wilayah Direktorat Jenderal Bea dan Cukai Contoh",
+    "nama_kantor": "Kantor Pengawasan dan Pelayanan Bea dan Cukai Tipe Madya Pabean B Contoh",
+    "nama_kantor_sedang": "KPPBC Tipe Madya Pabean B Contoh",
+    "nama_kantor_singkat": "KPPBC TMP B Contoh",
+    "alamat": "Jalan Contoh Nomor 1, Kota Contoh 12345",
+    "telepon": "(000) 000000",
+    "faksimile": null,
+    "laman": "www.beacukai.go.id",
+    "kontak_layanan": "1500225",
+    "surel": "kantor.contoh@customs.go.id",
+    "kota": "Kota Contoh",
+    "kode_nomor_kantor": "KBC.0000",
+    "kode_nomor_seksi": "KBC.000002",
+    "jabatan_kepala_seksi": "Kepala Seksi Penindakan dan Penyidikan",
+    "lokasi_tugas": "Bandara Internasional Contoh",
+    "lokasi_tugas_singkat": "Bandara Contoh"
+}

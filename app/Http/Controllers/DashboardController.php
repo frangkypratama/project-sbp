@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Sbp;
 use App\Models\Petugas;
+use App\Models\Sbp;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
@@ -48,20 +47,19 @@ class DashboardController extends Controller
         $kecamatanLabels = $kecamatanResult->pluck('kecamatan_penindakan');
         $kecamatanCounts = $kecamatanResult->pluck('total');
 
-        // Monthly Trend Chart
-        $monthlyResult = Sbp::select(
-            DB::raw("strftime('%Y', tanggal_sbp) as year"),
-            DB::raw("strftime('%m', tanggal_sbp) as month"),
-            DB::raw('count(*) as total')
-        )
-        ->whereNotNull('tanggal_sbp')
-        ->groupBy('year', 'month')
-        ->orderBy('year', 'asc')
-        ->orderBy('month', 'asc')
-        ->get();
+        // Monthly Trend Chart — ekspresi tahun/bulan dipilih sesuai driver DB
+        // (strftime hanya ada di SQLite) agar dashboard juga jalan di MySQL/PostgreSQL.
+        [$exprTahun, $exprBulan] = $this->ekspresiTahunBulan('tanggal_sbp');
 
-        $monthlyLabels = $monthlyResult->map(function($item) {
-            return date('F Y', mktime(0, 0, 0, $item->month, 1, $item->year));
+        $monthlyResult = Sbp::query()
+            ->selectRaw("{$exprTahun} as year, {$exprBulan} as month, count(*) as total")
+            ->whereNotNull('tanggal_sbp')
+            ->groupByRaw("{$exprTahun}, {$exprBulan}")
+            ->orderByRaw("{$exprTahun} asc, {$exprBulan} asc")
+            ->get();
+
+        $monthlyLabels = $monthlyResult->map(function ($item) {
+            return date('F Y', mktime(0, 0, 0, (int) $item->month, 1, (int) $item->year));
         });
 
         $monthlyCounts = $monthlyResult->pluck('total');
@@ -80,5 +78,19 @@ class DashboardController extends Controller
             'monthlyLabels',
             'monthlyCounts'
         ));
+    }
+
+    /**
+     * Ekspresi SQL untuk mengambil tahun & bulan dari kolom tanggal, per driver database.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function ekspresiTahunBulan(string $kolom): array
+    {
+        return match (DB::connection()->getDriverName()) {
+            'sqlite' => ["CAST(strftime('%Y', {$kolom}) AS INTEGER)", "CAST(strftime('%m', {$kolom}) AS INTEGER)"],
+            'pgsql' => ["CAST(EXTRACT(YEAR FROM {$kolom}) AS INTEGER)", "CAST(EXTRACT(MONTH FROM {$kolom}) AS INTEGER)"],
+            default => ["YEAR({$kolom})", "MONTH({$kolom})"], // mysql, mariadb, sqlsrv
+        };
     }
 }

@@ -144,7 +144,7 @@
                         <label class="form-check-label" for="buat_user">
                             Buatkan akun login untuk petugas ini
                         </label>
-                        <div class="form-text">NIP akan dipakai sebagai username sekaligus password awal akun.</div>
+                        <div class="form-text">NIP dipakai sebagai username. Password awal acak ditampilkan sekali setelah disimpan dan wajib diganti saat login pertama.</div>
                     </div>
                 </div>
                 <div class="modal-footer">

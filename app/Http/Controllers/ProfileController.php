@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class ProfileController extends Controller
@@ -47,8 +48,10 @@ class ProfileController extends Controller
     {
         $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(6)],
+            'password' => ['required', 'confirmed', Password::min(8), 'different:current_password', Rule::notIn([(string) $request->user()->nip])],
         ], [
+            'different' => ':attribute harus berbeda dari password saat ini.',
+            'not_in' => ':attribute tidak boleh sama dengan NIP.',
             'required' => ':attribute wajib diisi.',
             'confirmed' => 'Konfirmasi :attribute tidak cocok.',
             'min' => ':attribute minimal :min karakter.',
@@ -58,9 +61,10 @@ class ProfileController extends Controller
             'password' => 'Password baru',
         ]);
 
-        $request->user()->update([
+        $request->user()->forceFill([
             'password' => $request->password,
-        ]);
+            'must_change_password' => false,
+        ])->save();
 
         return redirect()->route('profile.edit')->with('success', 'Password berhasil diubah.');
     }

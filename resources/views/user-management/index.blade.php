@@ -47,10 +47,10 @@
                                         <i class="cil-pencil"></i>
                                     </button>
 
-                                    <form action="{{ route('user-management.reset-password', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Reset password {{ $user->name }} kembali ke NIP?');">
+                                    <form action="{{ route('user-management.reset-password', $user->id) }}" method="POST" class="d-inline" onsubmit="return confirm(@js('Reset password '.$user->name.' ke password acak baru?'));">
                                         @csrf
                                         @method('PUT')
-                                        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Reset Password ke NIP">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Reset Password">
                                             <i class="cil-lock-locked"></i>
                                         </button>
                                     </form>
@@ -158,7 +158,7 @@
                     <div class="mb-3">
                         <label for="nip" class="form-label">NIP (username)</label>
                         <input type="text" class="form-control" id="nip" name="nip" value="{{ old('nip') }}" required>
-                        <div class="form-text">NIP tanpa spasi akan dipakai sebagai username sekaligus password awal.</div>
+                        <div class="form-text">NIP tanpa spasi dipakai sebagai username. Password awal acak ditampilkan sekali setelah disimpan dan wajib diganti saat login pertama.</div>
                     </div>
                     <div class="mb-3">
                         <label for="role_id" class="form-label">Role</label>

@@ -39,6 +39,14 @@
                         <button type="button" class="btn-close" data-coreui-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
+                @if (session('password_awal'))
+                    @php($pa = session('password_awal'))
+                    <div class="alert alert-info" role="alert">
+                        <strong>Password awal untuk {{ $pa['nama'] }} (NIP {{ $pa['nip'] }}):</strong>
+                        <code class="fs-5 ms-1 user-select-all">{{ $pa['password'] }}</code>
+                        <div class="small mt-1">Catat dan serahkan langsung ke yang bersangkutan. Password ini hanya ditampilkan sekali dan wajib diganti saat login pertama.</div>
+                    </div>
+                @endif
                 @if (session('error'))
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         {{ session('error') }}

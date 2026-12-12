@@ -46,6 +46,11 @@
                     <h5 class="card-title mb-0"><strong>Ubah Password</strong></h5>
                 </div>
                 <div class="card-body">
+                    @if ($user->must_change_password)
+                        <div class="alert alert-warning">
+                            Anda masih memakai <strong>password awal</strong> dari admin. Menu lain baru bisa dibuka setelah password diganti.
+                        </div>
+                    @endif
                     <form method="POST" action="{{ route('profile.update-password') }}">
                         @csrf
                         @method('PUT')

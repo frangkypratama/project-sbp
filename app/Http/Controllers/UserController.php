@@ -41,15 +41,17 @@ class UserController extends Controller
             ],
         ]);
 
-        User::create([
+        $user = new User([
             'name' => $request->name,
             'nip' => $request->nip,
             'role_id' => $request->role_id,
             'petugas_id' => $request->petugas_id ?: null,
-            'password' => $request->nip, // password awal = NIP
         ]);
+        $password = $user->aturPasswordAwal();
 
-        return redirect()->route('user-management.index')->with('success', 'Akun user berhasil ditambahkan. NIP dipakai sebagai username & password.');
+        return redirect()->route('user-management.index')
+            ->with('success', 'Akun user berhasil ditambahkan.')
+            ->with('password_awal', ['nama' => $user->name, 'nip' => $user->nip, 'password' => $password]);
     }
 
     /**
@@ -87,13 +89,15 @@ class UserController extends Controller
     }
 
     /**
-     * Reset password akun kembali ke NIP.
+     * Reset password akun ke password acak baru (wajib diganti saat login).
      */
     public function resetPassword(User $user)
     {
-        $user->update(['password' => $user->nip]);
+        $password = $user->aturPasswordAwal();
 
-        return redirect()->route('user-management.index')->with('success', 'Password '.$user->name.' berhasil direset ke NIP.');
+        return redirect()->route('user-management.index')
+            ->with('success', 'Password '.$user->name.' berhasil direset.')
+            ->with('password_awal', ['nama' => $user->name, 'nip' => $user->nip, 'password' => $password]);
     }
 
     /**

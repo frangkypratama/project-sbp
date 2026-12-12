@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Petugas;
 use App\Models\PangkatGolongan;
+use App\Models\Petugas;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -17,6 +17,7 @@ class PetugasController extends Controller
     {
         $petugasData = Petugas::orderBy('nama', 'asc')->paginate(10);
         $pangkatGolonganData = PangkatGolongan::cached();
+
         return view('data-petugas', compact('petugasData', 'pangkatGolonganData'));
     }
 
@@ -56,19 +57,20 @@ class PetugasController extends Controller
             'jabatan' => $request->jabatan,
         ]);
 
+        $passwordAwal = null;
         if ($buatUser) {
-            User::create([
+            $user = new User([
                 'name' => $petugas->nama,
                 'nip' => $petugas->nip,
                 'petugas_id' => $petugas->id,
-                'password' => $petugas->nip,
             ]);
+            $passwordAwal = ['nama' => $user->name, 'nip' => $user->nip, 'password' => $user->aturPasswordAwal()];
         }
 
         $message = 'Data petugas berhasil ditambahkan.'
-            . ($buatUser ? ' Akun login (NIP sebagai username & password) juga berhasil dibuat.' : '');
+            .($buatUser ? ' Akun login juga berhasil dibuat.' : '');
 
-        return redirect()->back()->with('success', $message);
+        return redirect()->back()->with('success', $message)->with('password_awal', $passwordAwal);
     }
 
     /**

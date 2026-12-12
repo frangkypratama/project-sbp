@@ -3,16 +3,17 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Traits\LogsActivity;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Traits\LogsActivity;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, LogsActivity;
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, LogsActivity, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -26,6 +27,7 @@ class User extends Authenticatable
         'petugas_id',
         'email',
         'password',
+        'must_change_password',
     ];
 
     /**
@@ -97,6 +99,35 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'must_change_password' => 'boolean',
         ];
+    }
+
+    /**
+     * Pasang password awal acak (wajib diganti saat login berikutnya) dan
+     * kembalikan teks aslinya untuk ditampilkan sekali ke admin.
+     */
+    public function aturPasswordAwal(): string
+    {
+        $password = self::buatPasswordAwal();
+
+        $this->forceFill(['password' => $password, 'must_change_password' => true])->save();
+
+        return $password;
+    }
+
+    /**
+     * 10 karakter huruf+angka tanpa karakter yang mirip (0/O, 1/l/I) agar
+     * mudah dibacakan/diketik ulang.
+     */
+    public static function buatPasswordAwal(int $panjang = 10): string
+    {
+        $karakter = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $hasil = '';
+        for ($i = 0; $i < $panjang; $i++) {
+            $hasil .= $karakter[random_int(0, strlen($karakter) - 1)];
+        }
+
+        return $hasil;
     }
 }

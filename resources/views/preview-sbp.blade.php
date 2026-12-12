@@ -201,14 +201,14 @@
     </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="{{ asset('vendor/pdfjs-dist-3.11.174/pdf.min.js') }}"></script>
 
 <script>
 (function() {
     'use strict';
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        @json(asset('vendor/pdfjs-dist-3.11.174/pdf.worker.min.js'));
 
     var url = @json(route('sbp.pdf.semua', $sbp->id));
 

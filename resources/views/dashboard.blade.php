@@ -82,7 +82,7 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('vendor/chart.js-4.6.3/chart.umd.min.js') }}"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         // Helper function for random colors

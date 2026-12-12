@@ -108,7 +108,7 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>
+<script src="{{ asset('vendor/litepicker-2.0.12/litepicker.js') }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('filterForm');
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css"/>
+<link rel="stylesheet" href="{{ asset('vendor/litepicker-2.0.12/litepicker.css') }}">
 <style>
     .disabled {
         opacity: 0.65;

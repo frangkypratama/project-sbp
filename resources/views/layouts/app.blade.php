@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', kantor('nama_aplikasi'))</title>
     <link rel="icon" href="{{ kantor()->logoUrl() }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('vendor/coreui-icons-2.1.0/css/free.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/coreui-icons-2.1.0/css/brand.min.css') }}">
 
-    <!-- CDN for Select2 -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+    {{-- Library pihak ketiga disimpan lokal di public/vendor (aplikasi tetap jalan tanpa internet) --}}
+    <link rel="stylesheet" href="{{ asset('vendor/select2-4.1.0-rc.0/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/select2-bootstrap-5-theme-1.3.0/select2-bootstrap-5-theme.min.css') }}">
 
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
     @stack('styles')
@@ -94,14 +95,13 @@
         </div>
     </div>
 
-    <!-- CDN for jQuery and Select2 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="{{ asset('vendor/jquery-3.5.1/jquery.slim.min.js') }}"></script>
+    <script src="{{ asset('vendor/select2-4.1.0-rc.0/select2.min.js') }}"></script>
 
     <script>
         /**
          * Helper global untuk field "Negara Asal" (select2 dengan pencarian).
-         * Daftar nama negara (Bahasa Indonesia) diambil dari CDN i18n-iso-countries,
+         * Daftar nama negara (Bahasa Indonesia) dari i18n-iso-countries (salinan lokal),
          * di-cache sekali lalu dipakai ulang untuk setiap select yang dirender secara dinamis.
          */
         window.NegaraAsalHelper = (function ($) {
@@ -109,7 +109,7 @@
 
             function loadCountries() {
                 if (!countriesPromise) {
-                    countriesPromise = fetch('https://cdn.jsdelivr.net/npm/i18n-iso-countries@7/langs/id.json')
+                    countriesPromise = fetch(@json(asset('vendor/i18n-iso-countries-7.14.0/id.json')))
                         .then(function (res) { return res.json(); })
                         .then(function (json) {
                             var countries = Object.values(json.countries).sort(function (a, b) {

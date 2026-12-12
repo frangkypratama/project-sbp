@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - {{ kantor('nama_aplikasi') }}</title>
     <link rel="icon" href="{{ kantor()->logoUrl() }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@coreui/icons@2.1.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('vendor/coreui-icons-2.1.0/css/free.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/coreui-icons-2.1.0/css/brand.min.css') }}">
 
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>

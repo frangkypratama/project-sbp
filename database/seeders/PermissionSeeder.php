@@ -31,6 +31,7 @@ class PermissionSeeder extends Seeder
             ['key' => 'surat-perintah', 'label' => 'Referensi Surat Perintah', 'group' => 'Referensi'],
             ['key' => 'ref-tarif-cukai', 'label' => 'Referensi Tarif Cukai', 'group' => 'Referensi'],
             ['key' => 'ref-penandatangan', 'label' => 'Referensi Penandatangan', 'group' => 'Referensi'],
+            ['key' => 'ref-lokasi', 'label' => 'Referensi Kota/Kecamatan', 'group' => 'Referensi'],
             ['key' => 'bast', 'label' => 'BAST', 'group' => 'Referensi'],
             ['key' => 'bariksa-badan', 'label' => 'Bariksa Badan', 'group' => 'Referensi'],
         ];

@@ -34,10 +34,9 @@
                         <span class="input-group-text"><i class="cil-building"></i></span>
                         <select id="kota" class="form-select @error('kota') is-invalid @enderror" name="kota" required>
                             <option selected disabled value="">Pilih Kota...</option>
-                            <option value="Banda Aceh" {{ old('kota') == 'Banda Aceh' ? 'selected' : '' }}>Banda Aceh</option>
-                            <option value="Aceh Besar" {{ old('kota') == 'Aceh Besar' ? 'selected' : '' }}>Aceh Besar</option>
-                            <option value="Pidie" {{ old('kota') == 'Pidie' ? 'selected' : '' }}>Pidie</option>
-                            <option value="Pidie Jaya" {{ old('kota') == 'Pidie Jaya' ? 'selected' : '' }}>Pidie Jaya</option>
+                            @foreach (\App\Models\RefKota::cached() as $refKota)
+                                <option value="{{ $refKota->nama }}" {{ old('kota') == $refKota->nama ? 'selected' : '' }}>{{ $refKota->nama }}</option>
+                            @endforeach
                         </select>
                         @error('kota')
                             <div class="invalid-feedback">{{ $message }}</div>

@@ -73,7 +73,7 @@
             $kecamatanSelect.prop('disabled', true).html('<option selected disabled>Pilih Kecamatan</option>');
 
             if (kota) {
-                fetch('{{ route("lokasi.kecamatan") }}?kota=' + kota)
+                fetch('{{ route("lokasi.kecamatan") }}?kota=' + encodeURIComponent(kota))
                     .then(response => response.json())
                     .then(data => {
                         $kecamatanSelect.prop('disabled', false);

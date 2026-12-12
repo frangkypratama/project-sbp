@@ -138,7 +138,7 @@
                 @endif
             @endif
 
-            @if (auth()->user()->hasPermission('petugas') || auth()->user()->hasPermission('ref-pelanggaran') || auth()->user()->hasPermission('ref-satuan') || auth()->user()->hasPermission('ref-jenis-barang') || auth()->user()->hasPermission('surat-perintah') || auth()->user()->hasPermission('ref-tarif-cukai') || auth()->user()->hasPermission('ref-penandatangan'))
+            @if (auth()->user()->hasPermission('petugas') || auth()->user()->hasPermission('ref-pelanggaran') || auth()->user()->hasPermission('ref-satuan') || auth()->user()->hasPermission('ref-jenis-barang') || auth()->user()->hasPermission('surat-perintah') || auth()->user()->hasPermission('ref-tarif-cukai') || auth()->user()->hasPermission('ref-penandatangan') || auth()->user()->hasPermission('ref-lokasi'))
                 <li class="nav-title">
                     <h2 class="fs-6 text-uppercase">Referensi</h2>
                 </li>
@@ -202,6 +202,15 @@
                         <a class="nav-link" href="{{ route('ref-penandatangan.index') }}">
                             <i class="nav-icon cil-pen"></i>
                             Referensi Penandatangan
+                        </a>
+                    </li>
+                @endif
+
+                @if (auth()->user()->hasPermission('ref-lokasi'))
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('ref-kota.index') }}">
+                            <i class="nav-icon cil-location-pin"></i>
+                            Referensi Kota/Kecamatan
                         </a>
                     </li>
                 @endif

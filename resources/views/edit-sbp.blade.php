@@ -200,10 +200,17 @@
                                         <div class="input-group">
                                             <span class="input-group-text"><i class="cil-building"></i></span>
                                             <select id="kota" class="form-select @error('kota') is-invalid @enderror" name="kota" required>
-                                                <option value="Banda Aceh" {{ old('kota', $sbp->kota_penindakan) == 'Banda Aceh' ? 'selected' : '' }}>Banda Aceh</option>
-                                                <option value="Aceh Besar" {{ old('kota', $sbp->kota_penindakan) == 'Aceh Besar' ? 'selected' : '' }}>Aceh Besar</option>
-                                                <option value="Pidie" {{ old('kota', $sbp->kota_penindakan) == 'Pidie' ? 'selected' : '' }}>Pidie</option>
-                                                <option value="Pidie Jaya" {{ old('kota', $sbp->kota_penindakan) == 'Pidie Jaya' ? 'selected' : '' }}>Pidie Jaya</option>
+                                                @php
+                                                    $kotaTerpilih = old('kota', $sbp->kota_penindakan);
+                                                    $daftarKota = \App\Models\RefKota::cached()->pluck('nama');
+                                                @endphp
+                                                {{-- Kota lama yang sudah tidak ada di referensi tetap ditampilkan agar data tidak hilang saat disimpan --}}
+                                                @if ($kotaTerpilih && ! $daftarKota->contains($kotaTerpilih))
+                                                    <option value="{{ $kotaTerpilih }}" selected>{{ $kotaTerpilih }}</option>
+                                                @endif
+                                                @foreach ($daftarKota as $namaKota)
+                                                    <option value="{{ $namaKota }}" {{ $kotaTerpilih == $namaKota ? 'selected' : '' }}>{{ $namaKota }}</option>
+                                                @endforeach
                                             </select>
                                             @error('kota')
                                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -658,13 +665,13 @@
 
         const kotaSelect = $('#kota');
         const kecamatanSelect = $('#kecamatan');
-        const initialKecamatan = "{{ old('kecamatan', $sbp->kecamatan_penindakan) }}";
+        const initialKecamatan = @json(old('kecamatan', $sbp->kecamatan_penindakan));
 
         function loadKecamatan(selectedKota, selectedKecamatan) {
             kecamatanSelect.empty().prop('disabled', true);
 
             if (selectedKota) {
-                fetch('{{ route("lokasi.kecamatan") }}?kota=' + selectedKota)
+                fetch('{{ route("lokasi.kecamatan") }}?kota=' + encodeURIComponent(selectedKota))
                     .then(response => response.json())
                     .then(data => {
                         kecamatanSelect.prop('disabled', false);
@@ -678,6 +685,12 @@
                             const option = new Option(kecamatan, kecamatan, false, false);
                             kecamatanSelect.append(option);
                         });
+
+                        // Kecamatan lama yang tidak ada di referensi tetap dipertahankan
+                        if (selectedKecamatan && !isInitialKecamatanPresent) {
+                            kecamatanSelect.append(new Option(selectedKecamatan, selectedKecamatan, false, false));
+                            isInitialKecamatanPresent = true;
+                        }
 
                         if (selectedKecamatan && isInitialKecamatanPresent) {
                         kecamatanSelect.val(selectedKecamatan).trigger('change');

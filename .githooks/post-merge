@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Berjalan otomatis setelah `git pull` / `git merge` (aktif lewat core.hooksPath,
+# di-set oleh .devcontainer/setup-app.sh). Menyelaraskan dependensi, aset & database.
+bash "$(git rev-parse --show-toplevel)/.devcontainer/update.sh"

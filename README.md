@@ -67,6 +67,24 @@ php artisan p2:install --no-interaction \
 Bila `--admin-password` tidak diberikan, password admin dibuat acak, ditampilkan sekali di terminal, dan wajib
 diganti saat login pertama.
 
+## Devcontainer (VS Code / GitHub Codespaces)
+
+Buka repo dengan **Reopen in Container** (VS Code) atau **Create codespace** (GitHub). Semuanya berjalan otomatis:
+
+| Kapan | Skrip | Yang dikerjakan |
+|---|---|---|
+| Container dibuat (sekali) | `.devcontainer/post-create.sh` | Ekstensi PHP gd/zip/exif/bcmath, `composer install`, `npm ci`, `npm run build`, `.env` + `APP_KEY`, `php artisan p2:install`, akun admin pengembangan |
+| Container dinyalakan | `.devcontainer/post-start.sh` | Menyelaraskan dependensi & database, lalu menyalakan server di port 8000 |
+| Terminal dibuka | `.devcontainer/info.sh` | Menampilkan alamat aplikasi dan login admin pengembangan |
+| Setelah `git pull` | `.githooks/post-merge` → `.devcontainer/update.sh` | `composer install` / `npm ci` / `npm run build` **hanya bila** file terkait berubah, lalu `php artisan migrate` |
+
+Login admin pengembangan: NIP `admin`, password acak yang tersimpan di `storage/app/devcontainer-admin.txt`
+(tidak ikut git). Akun ini hanya untuk pengembangan.
+
+- Server mati: `bash .devcontainer/serve.sh` (log di `storage/logs/serve.log`).
+- Setelah pull di luar devcontainer, atau bila hook tidak aktif: `bash .devcontainer/update.sh`.
+- Perubahan pada `devcontainer.json` atau `post-create.sh` baru berlaku setelah **Rebuild Container**.
+
 ## Menyesuaikan untuk kantor Anda
 
 Setelah login sebagai admin:

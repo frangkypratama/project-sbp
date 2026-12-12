@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-12 (lanjutan) — Devcontainer siap pakai
+
+### Ditambahkan
+- Devcontainer menyiapkan aplikasi sampai bisa login: `.env`, build aset, `p2:install`, admin pengembangan
+  (`storage/app/devcontainer-admin.txt`), server otomatis menyala di port 8000 setiap container start.
+- Hook `post-merge`: setelah `git pull`, dependensi/aset/database diselaraskan otomatis (hanya bagian yang berubah).
+
+### Diubah
+- Devcontainer memakai PHP 8.3 (sama dengan CI) dan `npm ci`; ekstensi `pcntl`/`pdo_sqlite` tidak lagi di-compile
+  (`pcntl` tidak diwajibkan paket mana pun; `pdo_sqlite` sudah ada di image).
+
+### Diperbaiki
+- `p2:install` di database baru tidak menjalankan `RoleSeeder`, karena role admin & user sudah dibuat migration,
+  sehingga role `user` tidak punya satu pun permission (0 dari 20). Menjalankan ulang `p2:install` memperbaiki
+  instalasi yang terlanjur terkena.
+
 ## 2026-12-12 — Siap dipakai kantor lain
 
 ### Ditambahkan

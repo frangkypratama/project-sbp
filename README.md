@@ -85,6 +85,19 @@ Login admin pengembangan: NIP `admin`, password acak yang tersimpan di `storage/
 - Setelah pull di luar devcontainer, atau bila hook tidak aktif: `bash .devcontainer/update.sh`.
 - Perubahan pada `devcontainer.json` atau `post-create.sh` baru berlaku setelah **Rebuild Container**.
 
+## Akun admin dari terminal
+
+```bash
+php artisan p2:admin                                          # interaktif: tanya NIP, nama, password
+php artisan p2:admin 199001012020121001 --nama="Nama Admin"   # password acak, wajib diganti saat login
+php artisan p2:admin 199001012020121001 --nama="Nama Admin" --password="minimal8karakter"
+php artisan p2:admin 199001012020121001 --timpa               # NIP sudah ada: jadikan admin & reset password
+```
+
+Bila NIP sudah dipakai, perintah ini bertanya dulu sebelum menjadikannya admin dan mereset password-nya. Cara ini
+dipakai untuk memulihkan akses bila password admin terlupa. Tanpa terminal interaktif, perubahan itu hanya
+dilakukan bila memakai `--timpa`.
+
 ## Menyesuaikan untuk kantor Anda
 
 Setelah login sebagai admin:

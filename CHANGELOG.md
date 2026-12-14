@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14
+
+### Ditambahkan
+- `php artisan p2:admin`: membuat akun admin baru dari terminal, atau menjadikan akun yang sudah ada admin dan
+  mereset password-nya (untuk memulihkan akses admin).
+
 ## 2026-12-12 (lanjutan) — Devcontainer siap pakai
 
 ### Ditambahkan
